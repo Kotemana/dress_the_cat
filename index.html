@@ -40,7 +40,12 @@ body:has(.joy){overflow-x:clip}.joy{position:relative;width:min(72vw,360px,48vh)
 @keyframes joyWave{0%,100%{transform:rotate(28deg)}50%{transform:rotate(86deg)}}
 @keyframes joyBurst{0%{opacity:0;transform:translate(-50%,-50%) scale(.25)}23%,65%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--turn)) scale(1.1)}}
 @media(prefers-reduced-motion:reduce){.joy *{animation:none}.joyHeart{opacity:1;transform:translate(var(--x),var(--y))}}
-</style><main><h1>Dress <span>the</span> Cat</h1><section id="game"></section></main>
+.gameLogo{display:inline-grid;justify-items:end;transform:rotate(-3deg);margin-top:6px;gap:3px}
+.gameLogo h1{transform:none;margin:0;white-space:nowrap}
+.studio{font:800 clamp(11px,1.65vw,17px)/1.2 'Trebuchet MS',sans-serif;letter-spacing:.065em;color:#704299;margin-right:3%;-webkit-text-stroke:3px white;paint-order:stroke fill;filter:drop-shadow(0 1px 0 #c891bc)}
+.wide .studio{font-size:10px}
+@media(max-width:850px){.wide .gameLogo{display:none}}
+</style><main><header class="gameLogo"><div class="studio">Pixie Game Factory</div><h1>Dress <span>the</span> Cat</h1></header><section id="game"></section></main>
 <script>
 const game=document.querySelector('#game'),names=['Персик','Луна','Зефир','Хаски','Кот','Черныш','Радужка'],themes=['Пляж','Бал','Повседневный наряд','Зимняя прогулка','Спорт','Пижамная вечеринка','Цветочный пикник','Школа магии','Рок-концерт','Королевский приём','Морское путешествие','Дискотека']
 let cat,theme,look,timer
